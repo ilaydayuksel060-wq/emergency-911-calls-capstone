@@ -1,115 +1,55 @@
-📟 Emergency 911 Calls – Data Science Capstone Project
+911 Emergency Calls: Temporal Patterns, Call-Volume Prediction and Geospatial Hotspots
 
-This project analyzes patterns in Emergency 911 call data using Exploratory Data Analysis (EDA), Machine Learning models, and Geospatial Clustering techniques. The goal is to identify call trends, detect high-risk zones, and understand emergency behavior across time and location.
+An end-to-end data science project on more than 660,000 emergency (911) calls. The project looks at when calls happen, why people call, where calls cluster, and how well daily call volume can be predicted from calendar features alone.
 
-📂 Project Structure
-emergency-911-calls-capstone/
-│── data/                      # dataset (not included in repo)
-│── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   ├── 02_EDA_911_calls.ipynb
-│   ├── 03_visualizations.ipynb
-│   ├── 04_ML_Call_Volume_Prediction.ipynb
-│   └── 05_Geospatial_Hotspot_Clustering.ipynb
-│── README.md
+Research questions
+How does call volume vary by hour, weekday, month and season?
+Which call reasons (EMS, Fire, Traffic) dominate, and do their patterns differ?
+Can daily call volume be predicted from calendar information?
+Are there geographic hotspots with a high concentration of calls?
+Data
+	
+File	911.csv (not included in this repository because of its size)
+Source	Emergency 911 Calls dataset, Montgomery County, Pennsylvania (Kaggle)
+Size	663,522 calls × 9 columns
+Key columns	timeStamp, title (reason: description), lat, lng, twp (township), zip
+Missing values	zip: 80,199 · twp: 293 · all other columns complete
 
-🔍 # 1. Data Cleaning
+To run the notebooks, download the dataset and place it at Data/911.csv.
 
-Converted timeStamp into useful datetime features
+Methods
+Notebook	Content
+01_data_cleaning.ipynb	Parse timestamps; derive Year, Month, Day, Hour and DayOfWeek; extract the call Reason from title (e.g. EMS: BACK PAINS → EMS); check missing values
+02_EDA_911_calls.ipynb	Call counts by reason, hour, weekday and month
+03_visualizations.ipynb	Heatmaps (weekday × hour), time-series plots and seasonal decomposition
+04_ML_Call_Volume_Prediction.ipynb	Aggregate calls to daily counts; predict them with a Random Forest Regressor (200 trees) using Year, Month, Day, DayOfWeek and WeekOfYear
+05_Geospatial_Hotspot_Clustering.ipynb	K-Means clustering (k = 5) on call coordinates to identify high-density regions
 
-Extracted key columns such as Reason, Hour, Day of Week, Month, Year
+Evaluation design: The train/test split is chronological (last 20% of days held out, no shuffling). This avoids using future information to predict the past, which is the realistic setting for forecasting.
 
-Handled missing values
+Key results
+EMS is the most frequent call reason.
+Call volume peaks during working hours (about 7 AM – 5 PM) and shows clear weekly and monthly patterns.
+Daily call-volume prediction (test set): MAE ≈ 74.6 calls/day, RMSE ≈ 109.2 calls/day. The gap between RMSE and MAE suggests a few days with unusually high volume that calendar features alone cannot explain.
+Geospatial clustering groups calls into 5 regions, with call volume concentrated in a few of them.
+<!-- Add 2–3 figures here, e.g.: ![Calls by weekday and hour](figures/heatmap_weekday_hour.png) ![Daily calls: actual vs predicted](figures/prediction_actual_vs_predicted.png) ![Call hotspots](figures/kmeans_clusters.png) -->
+Limitations and next steps
+No baseline yet: compare the Random Forest with a simple benchmark (e.g. the average for the same weekday) to show how much the model adds.
+Choice of k: select the number of clusters with the elbow method or silhouette scores instead of fixing k = 5.
+Spikes in volume: days with extreme volume (e.g. storms) could be explained with external data such as weather or holidays.
+Econometric extension: a count-data regression (Poisson / negative binomial) with weekday and month effects would give interpretable effects alongside the predictive model.
+Tools
 
-Prepared dataset for deeper analysis
+Python · pandas · NumPy · Matplotlib · Seaborn · scikit-learn · Jupyter Notebook
 
-📊 2. Exploratory Data Analysis (EDA)
+Repository structure
+├── Data/                         # place 911.csv here (not tracked)
+├── 01_data_cleaning.ipynb
+├── 02_EDA_911_calls.ipynb
+├── 03_visualizations.ipynb
+├── 04_ML_Call_Volume_Prediction.ipynb
+├── 05_Geospatial_Hotspot_Clustering.ipynb
+└── README.md
+Author
 
-Key findings:
-
-EMS calls are the most frequent emergency category
-
-Call volume increases during working hours
-
-Clear weekly and monthly seasonality patterns
-
-Heatmaps show intense activity between 7 AM – 5 PM
-
-Certain weekdays have noticeably higher emergency call volume
-
-🎨 3. Visualizations
-
-Includes:
-
-Countplots for call reasons
-
-Monthly and weekly call distribution charts
-
-Day–Hour and Month–Day heatmaps
-
-Yearly trends and seasonal decomposition
-
-(📌 Plots will be added to the images/ folder)
-
-🤖 4. Machine Learning – Predicting Daily Call Volume
-
-Built a Random Forest Regressor to predict daily call counts.
-
-Features used:
-
-Year
-
-Month
-
-Day
-
-DayOfWeek
-
-WeekOfYear
-
-Model evaluation metrics (MAE / RMSE) are shown inside the notebook.
-
-🗺️ 5. Geospatial Hotspot Clustering
-
-Using latitude and longitude data:
-
-Applied K-Means Clustering
-
-Identified 5 high-risk geographic regions
-
-Visualized cluster centers on a scatter map
-
-Helps emergency teams optimize ambulance placement and resource allocation
-
-🎯 Conclusion
-
-This project demonstrates an end-to-end Data Science workflow:
-
-Data preprocessing
-
-EDA + visual analytics
-
-Machine learning modeling
-
-Geospatial risk analysis
-
-It is a strong portfolio-level project showcasing practical analytical and modeling skills.
-
-🛠️ Technologies Used
-
-Python
-
-Pandas, NumPy
-
-Seaborn, Matplotlib
-
-Scikit-learn
-
-K-Means clustering
-
-Jupyter Notebook
-
-👤 Author
-
-İlayda Yüksel
-Data Science & Analytics
+İlayda Yüksel ·
